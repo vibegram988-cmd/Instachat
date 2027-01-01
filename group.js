@@ -524,94 +524,112 @@ if (editGroupUpdate) {
     });
 }
 
-// ================= NEW YEAR 2027 ANIMATION =================
-const newYearCanvas = document.getElementById("newYearCanvas");
+// ================= LEAF ANIMATION (LEFT TO RIGHT, SLOW, HAR 5 SEC) =================
+(function () {
+    const canvas = document.getElementById("leafCanvas");
+    if (!canvas) return;
 
-if (newYearCanvas) {
-    const nctx = newYearCanvas.getContext("2d");
-    let NW, NH;
+    const ctx = canvas.getContext("2d");
+    let W, H;
 
-    function resizeNewYear() {
-        NW = newYearCanvas.width = window.innerWidth;
-        NH = newYearCanvas.height = window.innerHeight;
-    }
-    resizeNewYear();
-    window.addEventListener("resize", resizeNewYear);
+   function resizeLeafCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    W = canvas.width = rect.width;
+    H = canvas.height = rect.height;
+   }
+    resizeLeafCanvas();
+    window.addEventListener("resize", resizeLeafCanvas);
 
-    const colors = ["#E91E63", "#FFD54F", "#00BCD4", "#9C27B0", "#4CAF50", "#FF9800", "#FFFFFF"];
+    const LEAF_COLORS = [
+        "#e67e22", "#d35400", "#c0392b",
+        "#f39c12", "#27ae60", "#8e44ad",
+        "#e74c3c", "#f1c40f"
+    ];
 
-    let confetti = [];
-    for (let i = 0; i < 70; i++) {
-        confetti.push({
-            x: Math.random() * NW,
-            y: Math.random() * NH - NH,
-            w: Math.random() * 6 + 4,
-            h: Math.random() * 4 + 2,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            speedY: Math.random() * 1.5 + 0.7,
-            speedX: Math.random() * 0.8 - 0.4,
-            rot: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.1
-        });
-    }
+    let leaves = [];
 
-    let stars = [];
-    for (let i = 0; i < 40; i++) {
-        stars.push({
-            x: Math.random() * NW,
-            y: Math.random() * NH,
-            r: Math.random() * 1.5 + 0.5,
-            twinkle: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.03 + 0.01
-        });
+    function createLeaf() {
+        return {
+            x: -40 - Math.random() * 100,
+            y: Math.random() * H,
+            size: 8 + Math.random() * 12,
+            speedX: 0.6 + Math.random() * 0.9,
+            speedY: -0.4 + Math.random() * 0.8,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.03,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.02 + Math.random() * 0.03,
+            color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)],
+            alpha: 0.7 + Math.random() * 0.3
+        };
     }
 
-    let show2027 = true;
-    let textAlpha = 0.08;
+    function drawLeaf(leaf) {
+        ctx.save();
+        ctx.translate(leaf.x, leaf.y);
+        ctx.rotate(leaf.rotation);
+        ctx.globalAlpha = leaf.alpha;
 
-    function drawNewYear() {
-        nctx.clearRect(0, 0, NW, NH);
+        ctx.beginPath();
+        ctx.moveTo(0, -leaf.size);
+        ctx.bezierCurveTo(
+            leaf.size * 0.8, -leaf.size * 0.3,
+            leaf.size * 0.5, leaf.size * 0.8,
+            0, leaf.size
+        );
+        ctx.bezierCurveTo(
+            -leaf.size * 0.5, leaf.size * 0.8,
+            -leaf.size * 0.8, -leaf.size * 0.3,
+            0, -leaf.size
+        );
+        ctx.fillStyle = leaf.color;
+        ctx.fill();
 
-        stars.forEach(function (s) {
-            s.twinkle += s.speed;
-            const alpha = 0.3 + Math.sin(s.twinkle) * 0.3;
-            nctx.beginPath();
-            nctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            nctx.fillStyle = `rgba(255,255,255,${alpha})`;
-            nctx.fill();
-        });
+        // vein
+        ctx.beginPath();
+        ctx.moveTo(0, -leaf.size * 0.8);
+        ctx.lineTo(0, leaf.size * 0.8);
+        ctx.strokeStyle = "rgba(0,0,0,0.25)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
 
-        confetti.forEach(function (c) {
-            c.y += c.speedY;
-            c.x += c.speedX;
-            c.rot += c.rotSpeed;
+        ctx.restore();
+    }
 
-            if (c.y > NH + 10) {
-                c.y = -10;
-                c.x = Math.random() * NW;
+    function animateLeaves() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = leaves.length - 1; i >= 0; i--) {
+            const leaf = leaves[i];
+
+            leaf.sway += leaf.swaySpeed;
+            leaf.x += leaf.speedX;
+            leaf.y += leaf.speedY + Math.sin(leaf.sway) * 0.5;
+            leaf.rotation += leaf.rotSpeed;
+
+            drawLeaf(leaf);
+
+            if (leaf.x > W + 60) {
+                leaves.splice(i, 1);
             }
-
-            nctx.save();
-            nctx.translate(c.x, c.y);
-            nctx.rotate(c.rot);
-            nctx.fillStyle = c.color;
-            nctx.globalAlpha = 0.85;
-            nctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-            nctx.restore();
-        });
-
-        if (show2027) {
-            nctx.save();
-            nctx.font = "bold " + Math.floor(NW * 0.22) + "px sans-serif";
-            nctx.textAlign = "center";
-            nctx.textBaseline = "middle";
-            nctx.fillStyle = `rgba(233, 30, 99, ${textAlpha})`;
-            nctx.fillText("2027", NW / 2, NH - 90);
-            nctx.restore();
         }
 
-        requestAnimationFrame(drawNewYear);
+        requestAnimationFrame(animateLeaves);
+    }
+    animateLeaves();
+
+    function burst() {
+        const count = 4 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < count; i++) {
+            setTimeout(function () {
+                leaves.push(createLeaf());
+            }, i * 180);
+        }
     }
 
-    drawNewYear();
-}
+    // pehli baar turant
+    burst();
+
+    // phir har 5 second me
+    setInterval(burst, 5000);
+})();
