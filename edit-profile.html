@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0B0B">
+
+    <title>Instachat - Edit Profile</title>
+
+    <link rel="stylesheet" href="edit-profile.css">
+</head>
+<body>
+
+    <div class="home-screen">
+
+        <!-- TOP PATTI -->
+        <div class="top-bar">
+            <div class="app-title">Instachat</div>
+        </div>
+
+        <!-- BLANK SECTION -->
+        <div class="blank-section">
+
+            <!-- BIG BOX -->
+            <div class="big-box">
+
+                <!-- NAME -->
+                <div class="form-group">
+                    <label for="nameInput">Name</label>
+                    <input type="text" id="nameInput" placeholder="Enter your name">
+                </div>
+
+                <!-- USERNAME -->
+                <div class="form-group">
+                    <label for="usernameInput">Username</label>
+                    <input type="text" id="usernameInput" placeholder="Enter username">
+                </div>
+
+                <!-- BIO -->
+                <div class="form-group">
+                    <label for="bioInput">Bio</label>
+                    <textarea id="bioInput" rows="3" placeholder="Write something about yourself..."></textarea>
+                </div>
+
+                <!-- AVATAR BOX -->
+                <div class="form-group">
+                    <label>Choose Avatar</label>
+                    <div class="avatar-box" id="avatarBox">
+                        <div class="avatar-item" data-avatar="avatar-images/avatar1.jpg"><img src="avatar-images/avatar1.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar2.jpg"><img src="avatar-images/avatar2.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar3.jpg"><img src="avatar-images/avatar3.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar4.jpg"><img src="avatar-images/avatar4.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar5.jpg"><img src="avatar-images/avatar5.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar6.jpg"><img src="avatar-images/avatar6.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar7.jpg"><img src="avatar-images/avatar7.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar8.jpg"><img src="avatar-images/avatar8.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar9.jpg"><img src="avatar-images/avatar9.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar10.jpg"><img src="avatar-images/avatar10.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar11.jpg"><img src="avatar-images/avatar11.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar12.jpg"><img src="avatar-images/avatar12.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar13.jpg"><img src="avatar-images/avatar13.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar14.jpg"><img src="avatar-images/avatar14.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar15.jpg"><img src="avatar-images/avatar15.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar16.jpg"><img src="avatar-images/avatar16.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar17.jpg"><img src="avatar-images/avatar17.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar18.jpg"><img src="avatar-images/avatar18.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar19.jpg"><img src="avatar-images/avatar19.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar20.jpg"><img src="avatar-images/avatar20.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar21.jpg"><img src="avatar-images/avatar21.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar22.jpg"><img src="avatar-images/avatar22.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar23.jpg"><img src="avatar-images/avatar23.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar24.jpg"><img src="avatar-images/avatar24.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar25.jpg"><img src="avatar-images/avatar25.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar26.jpg"><img src="avatar-images/avatar26.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar27.jpg"><img src="avatar-images/avatar27.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar28.jpg"><img src="avatar-images/avatar28.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar29.jpg"><img src="avatar-images/avatar29.jpg" alt="avatar"></div>
+                        <div class="avatar-item" data-avatar="avatar-images/avatar30.jpg"><img src="avatar-images/avatar30.jpg" alt="avatar"></div>
+                    </div>
+
+                    <!-- ADD AVATAR OPTION -->
+                    <button class="add-avatar-btn" id="addAvatarBtn">
+                        <svg viewBox="0 0 24 24" class="add-avatar-icon">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Add Avatar
+                    </button>
+                </div>
+
+                <!-- COVER IMAGE OPTION -->
+                <div class="form-group">
+                    <label>Cover Image</label>
+
+                    <!-- Display box (input jaisa) -->
+                    <div class="cover-input-box" id="coverInputBox">
+                        <span id="coverPreviewText">No cover selected</span>
+                    </div>
+
+                    <!-- दो विकल्प: Choose Image / None -->
+                    <div class="cover-choices" id="coverChoices" style="display:none;">
+                        <button class="cover-choice-btn" id="chooseCoverBtn">Choose Image</button>
+                        <button class="cover-choice-btn" id="noneCoverBtn">None</button>
+                    </div>
+
+                    <input type="file" id="coverUploadInput" accept="image/*,.gif" style="display:none">
+                </div>
+
+            </div>
+            <!-- BIG BOX END -->
+
+        </div>
+        <!-- BLANK SECTION END -->
+
+        <!-- BUTTON STRIP -->
+        <div class="button-strip">
+            <button class="strip-btn" id="cancelBtn">Cancel</button>
+            <button class="strip-btn update" id="updateBtn">Update</button>
+        </div>
+
+        <!-- BOTTOM STRIP -->
+        <div class="bottom-strip"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="edit-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0B0B">
+
+    <title>Instachat - Edit Group</title>
+
+    <link rel="stylesheet" href="edit-group.css">
+</head>
+<body>
+
+    <div class="home-screen">
+
+        <!-- TOP PATTI -->
+<div class="top-bar">
+    <div class="app-title">Instachat</div>
+</div>
+
+<!-- BACK STRIP -->
+<div class="back-strip">
+    <button class="back-btn" id="backBtn">
+        <svg viewBox="0 0 24 24" class="back-icon">
+            <path d="M15 18l-6-6 6-6"/>
+        </svg>
+    </button>
+
+    <div class="edit-header-dp" id="editHeaderDp"></div>
+    <span class="edit-header-name" id="editHeaderName">Group Name</span>
+
+    <!-- YAHAN ADD KARO: RIGHT SIDE ICONS -->
+    <div class="edit-header-right">
+        <div class="strip-icon-box" id="msgIconBox">
+            <svg viewBox="0 0 24 24" class="menu-icon">
+                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
+            </svg>
+        </div>
+        <div class="strip-icon-box" id="heartIconBox">
+            <svg viewBox="0 0 24 24" class="menu-icon">
+                <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>
+            </svg>
+        </div>
+    </div>
+</div>
+
+    <!-- BLANK SECTION -->
+<div class="blank-section">
+    <video id="groupBgVideo" class="group-bg-video" autoplay muted loop playsinline style="display:none;"></video>
+    <img id="groupBgImg" class="group-bg-img" style="display:none;">
+</div>
+
+    <!-- BOTTOM STRIP (Message Input) -->
+<div class="bottom-strip">
+    <button class="chat-plus-btn" id="chatPlusBtn">
+        <svg viewBox="0 0 24 24" class="plus-icon" id="plusIcon">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+    </button>
+
+    <textarea class="chat-input" id="chatInput" rows="1" placeholder="Write here..."></textarea>
+
+    <button class="chat-send-btn" id="chatSendBtn">
+        <svg viewBox="0 0 24 24" class="send-icon">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+    </button>
+</div>
+<!-- home-screen END -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="edit-group.js"></script>
+</body>
+</html>

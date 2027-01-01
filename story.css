@@ -1,0 +1,34 @@
+/* GLOBAL CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0B0B0F;
+}
+
+/* HOME SCREEN */
+.home-screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #0B0B0F;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* TOP PATTI */
+.top-bar {
+    width: 100%;
+    height: 70px;
+    background: #1E1E2E;
+    border-bottom: 1px solid #475569;
+    flex-shrink: 0;
+}

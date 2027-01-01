@@ -1,0 +1,41 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0B0B0F;
+}
+
+.splash-screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #0B0B0F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.splash-title {
+    color: #E91E63;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}

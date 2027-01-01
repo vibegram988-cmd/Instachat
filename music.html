@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0B0B">
+
+    <title>Instachat - Music</title>
+
+    <link rel="stylesheet" href="music.css">
+</head>
+<body>
+
+    <div class="home-screen">
+
+        <!-- TOP PATTI -->
+        <div class="top-bar">
+            <div class="app-title">Instachat</div>
+        </div>
+
+        <!-- BLANK SECTION -->
+        <div class="blank-section">
+
+            <!-- SEARCH AREA -->
+            <div class="search-area">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" class="search-icon">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="M21 21l-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="musicSearchInput" placeholder="Search songs...">
+                </div>
+            </div>
+
+            <!-- SONG LIST -->
+            <div class="song-list" id="songList"></div>
+
+        </div>
+
+        <!-- MINI PLAYER -->
+        <div class="mini-player" id="miniPlayer" style="display:none;">
+            <div class="mini-info">
+                <span class="mini-name" id="miniName">Song</span>
+                <span class="mini-time"><span id="miniCurrent">0:00</span> / <span id="miniTotal">0:00</span></span>
+            </div>
+
+            <div class="mini-progress" id="miniProgress">
+                <div class="mini-progress-fill" id="miniProgressFill"></div>
+            </div>
+
+            <div class="mini-controls">
+                <button class="mini-btn" id="miniPrevBtn">
+                    <svg viewBox="0 0 24 24" class="mini-icon">
+                        <polygon points="19 20 9 12 19 4 19 20"/>
+                        <line x1="5" y1="19" x2="5" y2="5"/>
+                    </svg>
+                </button>
+                <button class="mini-btn" id="miniPlayBtn">
+                    <svg viewBox="0 0 24 24" class="mini-icon play-svg">
+                        <polygon points="6 4 20 12 6 20 6 4"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" class="mini-icon pause-svg" style="display:none;">
+                        <rect x="6" y="4" width="4" height="16"/>
+                        <rect x="14" y="4" width="4" height="16"/>
+                    </svg>
+                </button>
+                <button class="mini-btn" id="miniNextBtn">
+                    <svg viewBox="0 0 24 24" class="mini-icon">
+                        <polygon points="5 4 15 12 5 20 5 4"/>
+                        <line x1="19" y1="5" x2="19" y2="19"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- LEAF ANIMATION CANVAS -->
+        <canvas id="leafCanvas"></canvas>
+
+    </div>
+
+    <script src="music.js"></script>
+</body>
+</html>

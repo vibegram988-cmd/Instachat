@@ -1,0 +1,334 @@
+/* GLOBAL CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0B0B0F;
+}
+
+/* HOME SCREEN */
+.home-screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #0B0B0F;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* TOP PATTI */
+.top-bar {
+    width: 100%;
+    height: 70px;
+    background: #1E1E2E;
+    border-bottom: 1px solid #475569;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* APP TITLE BOX */
+.app-title {
+    color: #E91E63;
+    font-size: 18px;
+    font-weight: 700;
+    background: #0B0B0F;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border-bottom: 1px solid #475569;
+    position: relative;
+    left: 0px;
+    top: 15px;
+}
+
+/* BLANK SECTION (SCROLL AREA) */
+.blank-section {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* सभी अंदर वाले elements दबें नहीं, स्क्रॉल बने */
+.blank-section > * {
+    flex-shrink: 0;
+}
+
+/* COVER BOX */
+.cover-box {
+    width: calc(100% - 24px);
+    height: 180px;
+    margin: 12px;
+    background: #12121A;
+    border: 1px dashed #475569;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+}
+
+.cover-text {
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
+    position: absolute;
+}
+
+/* DP ROW */
+.dp-row {
+    width: 100%;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: -5px;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+/* FOLLOW STATS */
+.follow-stats {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-left: 50px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-num {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 15px;
+}
+
+/* DP BOX */
+.dp-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 25%;
+    border: 3px solid #E91E63;
+    background: #1A1120;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+.dp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25%;
+    display: block;
+}
+
+/* USER INFO */
+.user-info {
+    width: 100%;
+    padding: 8px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.user-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.user-username {
+    color: #E91E63;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.user-bio {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
+/* PROFILE BUTTONS */
+.profile-buttons {
+    width: 100%;
+    padding: 8px 12px;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.profile-btn {
+    flex: 1;
+    height: 42px;
+    background: #1E1E2E;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-btn:active {
+    background: #2A2A3E;
+}
+
+/* DIVIDER LINE */
+.divider-line {
+    width: calc(100% - 24px);
+    height: 1px;
+    background: #475569;
+    margin: 8px 12px;
+    flex-shrink: 0;
+}
+
+/* PROFILE TABS */
+.profile-tabs {
+    width: 100%;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #262636;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.tab-btn {
+    flex: 1;
+    height: 38px;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: #E91E63;
+    border-bottom: 2px solid #E91E63;
+}
+
+/* TAB CONTENT */
+.tab-content {
+    width: 100%;
+    padding: 12px;
+    flex-shrink: 0;
+    overflow: visible;
+    min-height: 300px;
+}
+
+.tab-pane {
+    display: none;
+    color: #888;
+    font-size: 13px;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    width: 100%;
+    height: 64px;
+    background: #1E1E2E;
+    border-top: 1px solid #475569;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #888;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #888;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-btn span {
+    font-size: 10px;
+    color: #888;
+}
+
+.nav-btn.active .nav-icon {
+    stroke: #E91E63;
+}
+
+.nav-btn.active span {
+    color: #E91E63;
+}
+
+/* BOTTOM STRIP */
+.bottom-strip {
+    width: 100%;
+    height: 50px;
+    background: #1E1E2E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
