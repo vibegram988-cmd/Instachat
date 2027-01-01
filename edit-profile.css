@@ -293,14 +293,3 @@ html, body {
 .strip-btn.update:active {
     background: #C2185B;
 }
-
-/* BOTTOM STRIP */
-.bottom-strip {
-    width: 100%;
-    height: 40px;
-    background: #1E1E2E;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
