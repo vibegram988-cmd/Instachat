@@ -1,6 +1,7 @@
 {
   "name": "Instachat",
   "short_name": "Instachat",
+  "description": "Instachat app",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#0b0b0b",
