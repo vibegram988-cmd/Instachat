@@ -321,14 +321,3 @@ html, body {
 .nav-btn.active span {
     color: #E91E63;
 }
-
-/* BOTTOM STRIP */
-.bottom-strip {
-    width: 100%;
-    height: 50px;
-    background: #1E1E2E;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
