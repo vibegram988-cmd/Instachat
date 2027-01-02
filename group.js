@@ -524,6 +524,13 @@ if (editGroupUpdate) {
     });
 }
 
+const navPlusBtn = document.getElementById("navPlusBtn");
+if (navPlusBtn) {
+    navPlusBtn.addEventListener("click", function () {
+        window.location.href = "plus.html";
+    });
+}
+
 // ================= LEAF ANIMATION (LEFT TO RIGHT, SLOW, HAR 5 SEC) =================
 (function () {
     const canvas = document.getElementById("leafCanvas");
@@ -532,13 +539,13 @@ if (editGroupUpdate) {
     const ctx = canvas.getContext("2d");
     let W, H;
 
-   function resizeLeafCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    W = canvas.width = rect.width;
-    H = canvas.height = rect.height;
-   }
-    resizeLeafCanvas();
-    window.addEventListener("resize", resizeLeafCanvas);
+    function resizeCanvas() {
+    W = canvas.width = canvas.clientWidth;
+    H = canvas.height = canvas.clientHeight;
+}
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 
     const LEAF_COLORS = [
         "#e67e22", "#d35400", "#c0392b",
@@ -616,6 +623,7 @@ if (editGroupUpdate) {
 
         requestAnimationFrame(animateLeaves);
     }
+
     animateLeaves();
 
     function burst() {
@@ -627,9 +635,6 @@ if (editGroupUpdate) {
         }
     }
 
-    // pehli baar turant
     burst();
-
-    // phir har 5 second me
     setInterval(burst, 5000);
 })();
