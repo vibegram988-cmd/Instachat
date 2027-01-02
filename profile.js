@@ -88,6 +88,13 @@ document.getElementById("searchBtn").addEventListener("click", function () {
     window.location.href = "search.html";
 });
 
+const navPlusBtn = document.getElementById("navPlusBtn");
+if (navPlusBtn) {
+    navPlusBtn.addEventListener("click", function () {
+        window.location.href = "plus.html";
+    });
+}
+
 document.getElementById("groupBtn").addEventListener("click", function () {
     window.location.href = "group.html";
 });
