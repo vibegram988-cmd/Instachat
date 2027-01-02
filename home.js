@@ -126,3 +126,13 @@ document.getElementById("profileBtn").addEventListener("click", function () {
     checkAppUpdate();
     setInterval(checkAppUpdate, 120000);
 })();
+
+// ... आपका पुराना home.js कोड ...
+
+// ================= PLUS BUTTON =================
+const navPlusBtn = document.getElementById("navPlusBtn");
+if (navPlusBtn) {
+    navPlusBtn.addEventListener("click", function () {
+        window.location.href = "plus.html";
+    });
+}
